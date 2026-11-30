@@ -1,4 +1,5 @@
 import logging
+import subprocess
 import time
 from pathlib import Path
 from typing import Optional
@@ -40,7 +41,15 @@ class ComposeFixtureFactory:
         def setup_compose() -> DockerCompose:
             LOG.info("Setup test environment")
             compose = test_compose(self.compose_file)
-            compose.start()
+            try:
+                compose.start()
+            except subprocess.CalledProcessError:
+                # `docker compose logs` also covers containers that already exited,
+                # which `fetch_containers_and_log_logs` does not see.
+                stdout, stderr = compose.get_logs()
+                LOG.error("Docker compose failed to start, logs:\n%s%s", stdout, stderr)
+                compose.stop()
+                raise
             yield compose
             LOG.info("Teardown test environment")
             LOG.info("Stopping docker compose")
