@@ -93,14 +93,14 @@ jobs:
         pytest tests/unit -v --cov=recceiver --cov-report=xml:coverage.xml 2>&1 | tee pytest-unit.log
     - name: Upload test log
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: pytest-unit-log
         path: server/pytest-unit.log
         retention-days: 14
     - name: Upload coverage report
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: coverage-xml
         path: server/coverage.xml
@@ -129,7 +129,7 @@ jobs:
         pytest tests/integration -v 2>&1 | tee pytest-integration.log
     - name: Upload test log
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: pytest-integration-log
         path: server/pytest-integration.log
@@ -158,7 +158,7 @@ jobs:
         pytest tests/container -v 2>&1 | tee pytest-container.log
     - name: Upload test log
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: pytest-container-log
         path: server/pytest-container.log
